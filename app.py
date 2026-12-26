@@ -39,11 +39,12 @@ def rupees(x):
     return f"{'−' if x < -0.5 else ''}₹{abs(x) / 1e5:,.2f} lakh"
 
 
-def simulate(orders, users, store_cost, rider_cost, commission, move_share, closed, fee_policy):
+def simulate(orders, users, store_cost, rider_cost, commission, move_share, closed, fee_policy, deduct_refunds=True):
     """Night margin over the 8 weeks since launch, under the chosen assumptions."""
     launch = orders[orders.week >= 9]
     night = launch[launch.hour < 4]
-    day_margin = launch[launch.hour >= 4].margin.mean()
+    day = launch[launch.hour >= 4]
+    day_margin = (day.margin + (0 if deduct_refunds else day.refund)).mean()
     size = users.groupby(["city", "experiment_group"]).users.sum()
     rows = []
     for city, all_orders in night.groupby("city"):
@@ -53,7 +54,7 @@ def simulate(orders, users, store_cost, rider_cost, commission, move_share, clos
             d = all_orders[all_orders.group == "control"]
             scale = size[city].sum() / size[city]["control"]
         n = len(d) * scale
-        before_store = scale * (commission * (d.gmv - d.discount) + d.delivery_fee - d.refund
+        before_store = scale * (commission * (d.gmv - d.discount) + d.delivery_fee - deduct_refunds * d.refund
                                 - rider_cost - 7).sum()
         stores = all_orders.store_id.nunique()
         per_order = before_store / n
@@ -93,6 +94,7 @@ with overview:
     for column, (name, value) in zip(st.columns(6), metrics(view).items()):
         column.metric(name, value)
     st.caption("Margin is after discounts, refunds, rider, packaging and night store cost. "
+               "On the cost sheet definition, without refunds, the night margin since launch is −₹21.52. "
                "Repeat rate: share of customers in this selection with 2 or more orders.")
     weekly = table(view, "week")
     for column, (field, title) in zip(st.columns(2), [("orders", "Orders by week"),
@@ -154,15 +156,16 @@ with whatif:
     rider_cost = right.slider("Night rider cost per order (₹)", 30, 80, 58)
     commission = right.slider("Commission on GMV after discount (%)", 15.0, 35.0, 22.0, 0.5)
 
+    deduct = left.checkbox("Deduct refunds (off = cost sheet definition)", value=True)
     assumptions = (store_cost, rider_cost, commission / 100)
-    plan = simulate(orders, users, *assumptions, move / 100, closed, fee_policy)
-    today = simulate(orders, users, *assumptions, 0, [], "Keep the experiment as it ran")
+    plan = simulate(orders, users, *assumptions, move / 100, closed, fee_policy, deduct)
+    today = simulate(orders, users, *assumptions, 0, [], "Keep the experiment as it ran", deduct)
     result = plan["Night margin"].sum() + plan["Recovered by day"].sum()
     a, b, c = st.columns(3)
     a.metric("Your plan", rupees(result))
     b.metric("Change nothing", rupees(today["Night margin"].sum()))
     c.metric("Close all nights", rupees((move / 100) * simulate(
-        orders, users, *assumptions, 1, list(plan.City), fee_policy)["Recovered by day"].sum()))
+        orders, users, *assumptions, 1, list(plan.City), fee_policy, deduct)["Recovered by day"].sum()))
 
     shown = plan.copy()
     for column in ["Night margin", "Recovered by day"]:

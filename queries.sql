@@ -8,10 +8,10 @@ SELECT ROUND(100.0 * AVG(is_night), 2) FROM orders WHERE since_launch = 1;
 SELECT is_night, ROUND(AVG(gmv), 2) FROM orders WHERE since_launch = 1 GROUP BY is_night;
 -- Q5 On-time %
 SELECT is_night, ROUND(100.0 * AVG(delivered_minutes <= promised_minutes), 2) FROM orders WHERE since_launch = 1 GROUP BY is_night;
--- Q6 Contribution margin per order
+-- Q6 Contribution margin per order (cost sheet definition, refunds not deducted)
 WITH m AS (
   SELECT o.is_night,
-         0.22 * (o.gmv - o.discount) + o.delivery_fee - o.refund - r.rider_cost_per_order - 7.0
+         0.22 * (o.gmv - o.discount) + o.delivery_fee - r.rider_cost_per_order - 7.0
          - CASE WHEN o.is_night = 1 THEN
              (SELECT COUNT(*) FROM stores WHERE night_enabled = 1) * 56 * 2300.0
              / (SELECT COUNT(*) FROM orders WHERE since_launch = 1 AND is_night = 1) ELSE 0 END AS cm
@@ -19,7 +19,7 @@ WITH m AS (
   WHERE o.since_launch = 1)
 SELECT is_night, ROUND(AVG(cm), 2), ROUND(SUM(cm), 2) FROM m GROUP BY is_night;
 -- Q7 Night contribution margin per order by city (most negative first)
-SELECT city, ROUND(AVG(0.22 * (gmv - discount) + delivery_fee - refund - 65.0)
+SELECT city, ROUND(AVG(0.22 * (gmv - discount) + delivery_fee - 65.0)
        - (SELECT COUNT(*) FROM stores s WHERE s.city = o.city AND s.night_enabled = 1) * 56 * 2300.0 / COUNT(*), 2) AS cm
 FROM orders o WHERE since_launch = 1 AND is_night = 1 GROUP BY city ORDER BY cm;
 -- Q8 Night repeat rate (%)

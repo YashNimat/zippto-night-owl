@@ -15,6 +15,8 @@ Tool: Claude (AI assistant).
 2. It said the free-delivery lift had "faded completely". That rested on week 8 alone (95% interval -7.5% to +7.4%), so the wording was changed.
 3. The recommendation first counted only night margin for ending free delivery (Rs 2.88 lakh). Including day orders, the experiment implies about Rs 1.85 lakh. The report shows both.
 
+4. It advised deducting refunds in the headline margin, but the cost sheet defines net revenue without them. Q6 and Q7 now follow the cost sheet, and both views are shown.
+
 ## Where the decision was human
 - Deduct refunds in full.
 - Recommend an 8-week trial instead of closing all nights.

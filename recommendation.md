@@ -18,6 +18,8 @@
 Closing all nights gives the best short-term number. The trial costs about Rs 1.73 lakh per 8 weeks to learn whether
 night demand grows enough in the two strongest cities.
 
+The table above deducts refunds. On the cost sheet definition (no refunds) the figures are: today -Rs 6.32 lakh, end free delivery -Rs 3.68 lakh, recommended plan +Rs 0.69 lakh, close all Rs 0.
+
 ## Assumptions
 - Store night cost of Rs 2,300 is fully saved when a store closes at night.
 - Users who lose free delivery behave like those who always paid.

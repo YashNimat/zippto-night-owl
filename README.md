@@ -4,6 +4,8 @@ Zippto, a 10-minute grocery app, started midnight-to-4 AM delivery in 4 cities o
 
 **Answer:** night orders lost **Rs 10.11 lakh** in 8 weeks (**-Rs 34.44 per order**), while day orders earned +Rs 86.76 per order.
 
+These figures also deduct refunds. On the cost sheet definition (no refund deduction) night is **-Rs 21.52** and day **+Rs 97.17** per order, a Rs 6.32 lakh night loss. Then the recommended plan is **+Rs 0.69 lakh** instead of -Rs 1.73 lakh, and Bengaluru breaks even while Mumbai is level.
+
 | Link | What you get |
 |---|---|
 | [Live dashboard](https://zippto-night-owl-grzgoantj7aegaxj8qy87u.streamlit.app/) | Filters, drill-down, experiment, break-even simulator |
@@ -28,7 +30,7 @@ Closing everything gives the best short-term number. The trial is a judgment cal
 - **Volume is too low.** Stores averaged 32.7 night orders a night; about 64 were needed.
 - **Free delivery raised orders but cut margin.** Night orders per user rose 14.85%, while night margin per user before store cost fell Rs 13.64 (95% CI 11.90 to 15.38).
 - **The boost did not last.** The weekly lift fell from 36.6% in week 1 to about zero in week 8.
-- **No city breaks even**, even among users who paid the fee. Gurugram and Hyderabad are furthest away.
+- **No city breaks even after refunds**, even among users who paid the fee. Gurugram and Hyderabad are furthest away.
 
 ![Where the money goes](chart1_waterfall.png)
 ![Break-even by city](chart2_breakeven.png)

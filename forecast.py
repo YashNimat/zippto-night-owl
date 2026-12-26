@@ -83,5 +83,5 @@ for ax, c in zip(axes.flat, fee):
     ax.set_title(c); ax.set_ylim(0, 60)
     ax.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%d %b"))
 axes[0, 0].legend(ncol=2, fontsize=8, loc="lower left")
-fig.suptitle("Night orders per store are not forecast to reach break-even")
+fig.suptitle("Night orders per store are not forecast to reach break-even (after refunds)")
 fig.autofmt_xdate(); fig.tight_layout(); fig.savefig("chart4_forecast.png", dpi=150)

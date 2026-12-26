@@ -40,7 +40,7 @@ t = pd.DataFrame(rows, columns=["city", "actual", "needed"]).sort_values("actual
 ax = t.plot.bar(x="city", y=["actual", "needed"], figsize=(9, 5), color=["#4f81bd", "#bbbbbb"], rot=0)
 for bars in ax.containers: ax.bar_label(bars, fmt="%.0f")
 ax.set_xlabel(""); ax.set_ylabel("Night orders per store per night")
-ax.set_ylim(0, 60); ax.legend(loc="upper right", ncol=2, frameon=False); ax.set_title("No city has enough night orders to break even, even with the fee")
+ax.set_ylim(0, 60); ax.legend(loc="upper right", ncol=2, frameon=False); ax.set_title("No city has enough night orders to break even, even with the fee (after refunds)")
 save(ax.figure, "chart2_breakeven.png")
 
 # 3. Weekly night orders per assigned user
