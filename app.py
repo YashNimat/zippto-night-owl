@@ -86,8 +86,8 @@ if view.empty:
     st.warning("No orders match these filters. Select at least one option in each filter.")
     st.stop()
 
-overview, drill, experiment, whatif, data, findings = st.tabs(
-    ["Overview", "Drill-down", "Experiment", "What if?", "Data quality", "Findings"])
+overview, drill, experiment, whatif, forecast, data, findings = st.tabs(
+    ["Overview", "Drill-down", "Experiment", "What if?", "Forecast", "Data quality", "Findings"])
 
 with overview:
     for column, (name, value) in zip(st.columns(6), metrics(view).items()):
@@ -178,6 +178,26 @@ with whatif:
                "Ending free delivery assumes everyone behaves like the users who paid the fee. "
                "Demand does not react to the other sliders. This table uses all 8 weeks; the break-even chart "
                "in Findings uses the last 4, so the figures differ slightly.")
+
+with forecast:
+    st.write("Night orders per store per night for the next 4 weeks after the data ends, "
+             "if every user pays the delivery fee. The sidebar filters do not apply.")
+    f = pd.read_json("dashboard_forecast.json")
+    chosen = st.selectbox("City", sorted(f.city.unique()), key="forecast_city")
+    f = f[f.city == chosen]
+    needed = f.needed.iloc[0]
+    expected = f[f.series == "forecast"].value.mean()
+    a, b, c = st.columns(3)
+    a.metric("Forecast per store-night", f"{expected:.1f}")
+    b.metric("Needed to break even", f"{needed:.1f}")
+    c.metric("Growth required", f"{100 * (needed / expected - 1):.0f}%")
+    chart = px.line(f, x="date", y="value", color="series",
+                    labels={"value": "orders per store-night", "series": ""})
+    chart.add_hline(y=needed, line_dash="dash", annotation_text="break-even")
+    st.plotly_chart(chart)
+    st.caption("Average of the last 28 days, which beat a weekday and a trend model when trained on "
+               "weeks 1-4 and tested on weeks 5-8 (9.4% error per city per day). The low and high lines "
+               "are an 80% range for a single day. December festivals are not in the data.")
 
 with data:
     st.write(f"Raw rows: {quality['raw_rows']:,}. Clean delivered orders: {quality['clean_orders']:,}.")

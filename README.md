@@ -34,6 +34,11 @@ Closing everything gives the best short-term number. The trial is a judgment cal
 ![Break-even by city](chart2_breakeven.png)
 ![Free delivery over time](chart3_novelty.png)
 
+## 4-week forecast
+If every user pays the fee, no city is forecast to reach break-even on an average night between 23 November and 20 December. A 28-day average had 9.4% error per city per day in a backtest, lower than weekday or trend models. December festivals are not in the data.
+
+![Forecast by city](chart4_forecast.png)
+
 ## The data
 About 340,000 raw order rows over 16 weeks (3 August to 22 November 2026), with customers, stores, riders, experiment assignment and a cost sheet. The raw files are not stored here. [Download the dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip).
 
@@ -69,6 +74,7 @@ python economics.py        # margin by hour, city and store
 python challenge.py        # tests that try to break the conclusion
 python charts.py           # charts and recommendation figures
 python build_data.py       # data files for the dashboard
+python forecast.py         # 4-week night demand forecast
 python -m streamlit run app.py
 ```
 
@@ -79,6 +85,7 @@ python -m streamlit run app.py
 | Drill-down | City, then store, then date or hour |
 | Experiment | Free delivery against control, by week |
 | What if? | Change costs, commission and closed cities to test the decision |
+| Forecast | Next 4 weeks of night demand against break-even, by city |
 | Data quality | Issues found and rows affected |
 | Findings | The three charts and the recommendation |
 
@@ -90,6 +97,7 @@ python -m streamlit run app.py
 | experiment.py | Experiment readout |
 | economics.py | Unit economics |
 | challenge.py | Stress tests of the conclusion |
+| forecast.py | 4-week night demand forecast and backtest |
 | charts.py, recommendation.md | Charts and decision |
 | app.py, build_data.py | Streamlit dashboard |
 | dashboard_* | Small processed files the dashboard reads |
